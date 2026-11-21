@@ -1,0 +1,5 @@
+{
+  "WEATHER_URL": "https://api.open-meteo.com/v1/forecast?",
+  "GEOCODING_URL": "https://geocoding-api.open-meteo.com/v1/search?",
+  "CARD_STYLE": "background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #0D1427, stop: 1 #15324B); border-radius: 10px;"
+}

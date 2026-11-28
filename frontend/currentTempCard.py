@@ -1,11 +1,11 @@
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QVBoxLayout, QFrame, QHBoxLayout, QLabel
+from PySide6.QtSvgWidgets import QSvgWidget
 
-location = "lahore"
 card_style = "background-color:transparent;"
 
-def section2(layout) -> tuple:
+def current_car_builder(layout) -> tuple:
     # --- Frame for temperature ---
     frame = QFrame()
     frame_layout = QVBoxLayout(frame)
@@ -14,12 +14,21 @@ def section2(layout) -> tuple:
     section_temp = QHBoxLayout()
 
     # Country info
-    contry = QLabel(location, font=QFont("Arial", 14, QFont.Bold))
-    contry.setAlignment(Qt.AlignmentFlag.AlignLeft)
-    section_temp.addWidget(contry)
+    country = QLabel("---", font=QFont("Arial", 14, QFont.Bold))
+    country.setAlignment(Qt.AlignmentFlag.AlignLeft)
+    section_temp.addWidget(country)
+
+    # Stretch
+    section_temp.addStretch()
+
+    # Weather
+    weather = QSvgWidget("./assets/weather_icons/sun_weather.svg")
+    weather.setFixedSize(24, 24)
+    weather.setStyleSheet(card_style)
+    section_temp.addWidget(weather, alignment=Qt.AlignmentFlag.AlignRight)
 
     # Temperature
-    Temperature = QLabel("-", font=QFont("Arial", 14, QFont.Bold))
+    Temperature = QLabel("---", font=QFont("Arial", 14, QFont.Bold))
     Temperature.setAlignment(Qt.AlignmentFlag.AlignRight)
     Temperature.setStyleSheet("background-color: transparent;")
     section_temp.addWidget(Temperature)
@@ -40,11 +49,11 @@ def section2(layout) -> tuple:
     section_temp2 = QHBoxLayout()
 
     # Highest temp
-    high_temp_lable = QLabel('<img src="./assets/thermometer_red.svg" width="16" height="16">  (high)')
+    high_temp_lable = QLabel('<img src="./assets/thermometer_red.svg" width="16" height="16"> ---')
     section_temp2.addWidget(high_temp_lable)
 
     # Lowest Temp
-    low_temp_lable = QLabel('<img src="./assets/thermometer_blue.svg" width="16" height="16">  (low)')
+    low_temp_lable = QLabel('<img src="./assets/thermometer_blue.svg" width="16" height="16"> ---')
     section_temp2.addWidget(low_temp_lable)
 
     # adding layout
@@ -55,4 +64,4 @@ def section2(layout) -> tuple:
 
     layout.addWidget(frame)
 
-    return contry, Temperature, high_temp_lable, low_temp_lable
+    return country, Temperature, high_temp_lable, low_temp_lable, weather

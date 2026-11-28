@@ -1,5 +1,8 @@
 {
-  "WEATHER_URL": "https://api.open-meteo.com/v1/forecast?",
-  "GEOCODING_URL": "https://geocoding-api.open-meteo.com/v1/search?",
-  "CARD_STYLE": "background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #0D1427, stop: 1 #15324B); border-radius: 10px;"
+    "WEATHER_URL": "https://api.open-meteo.com/v1/forecast?",
+    "GEOCODING_URL": "https://geocoding-api.open-meteo.com/v1/search?",
+    "CARD_STYLE": "background-color: rgba(80, 80, 80, 100); border-radius: 10px;",
+    "grad_styl_1": "qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #0D1427, stop: 0.5 #0D1427,  stop: 1 #15324B)",
+    "is_default_location": true,
+    "default_location": "Lahore"
 }

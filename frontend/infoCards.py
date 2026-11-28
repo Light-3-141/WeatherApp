@@ -2,7 +2,7 @@ from PySide6.QtWidgets import QHBoxLayout
 from weatherApp.frontend.makeCard import make_card
 
 
-def section3(layout) -> dict[str, list]:
+def info_card_builder(layout) -> dict[str, list]:
     # --- Section 3 ---
     # layout
     section3_layout1 = QHBoxLayout()

@@ -1,8 +1,29 @@
 from PySide6.QtWidgets import QFrame, QLabel, QHBoxLayout, QLineEdit, QPushButton, QApplication, QWidget
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 import sys
-    
-def section1(layout) -> tuple:
+
+
+class GetLocation(QLineEdit):
+    location = Signal(str)
+
+    def __init__(self):
+        super().__init__()
+        # --- initials ---
+        self.setPlaceholderText("Enter location: ")
+        self.returnPressed.connect(self._emit_location)
+
+    def _emit_location(self):
+        text = self.text().strip()
+        if text:
+            self.location.emit(text)
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key.Key_Return:
+            self.location.emit(self.text())
+        else:
+            super().keyPressEvent(event)
+
+def search_builder(layout) -> tuple:
     # --- Top Section ---
 
     # Section Layout
@@ -14,17 +35,18 @@ def section1(layout) -> tuple:
     section_layout.addWidget(app_label)
 
     # Enter Location area
-    location_edit = QLineEdit()
+    location_edit = GetLocation()
     location_edit.setPlaceholderText("Enter location: ")
     section_layout.addWidget(location_edit)
 
     # Get Location button
-    location_button = QPushButton("Get Weather Data")
-    location_button.clicked.connect(lambda x: print("Test"))
-    section_layout.addWidget(location_button)
+    temp_button = QPushButton("°C")
+
+    section_layout.addWidget(temp_button)
 
     layout.addWidget(section_frame)
-    return app_label, location_edit, location_button
+
+    return location_edit, temp_button
 
 if __name__ == '__main__':
     from PySide6.QtWidgets import QMainWindow, QVBoxLayout
@@ -35,14 +57,7 @@ if __name__ == '__main__':
             self.centralwidget = QWidget()
             self.setCentralWidget(self.centralwidget)
             self.layout = QVBoxLayout(self.centralwidget)
-            app_label , self.location_edit, location_button = section1(self.layout)
-        
-        def keyPressEvent(self, event):
-            if event.key() in  (Qt.Key.Key_Return, Qt.Key.Key_Enter):
-                print(self.location_edit.text())
-            else:
-                super().keyPressEvent(event)
-
+            app_label , self.location_edit, location_button = search_builder(self.layout)
 
     app = QApplication(sys.argv)
     window = Test()

@@ -50,7 +50,7 @@ def make_card(text, icon, data="-", discription="-", bar=False) -> tuple:
         return frame, data_label, data_bar
 
     else:
-        discription = QLabel(discription, font=QFont("Arial", 8, QFont.Bold))
-        discription.setStyleSheet("color: grey; background-color: transparent;")
-        layout.addWidget(discription, 3, 0, 1, 2)
-        return frame, data_label, discription
+        card_discription = QLabel(discription, font=QFont("Arial", 8, QFont.Bold))
+        card_discription.setStyleSheet("color: grey; background-color: transparent;")
+        layout.addWidget(card_discription, 3, 0, 1, 2)
+        return frame, data_label, card_discription
